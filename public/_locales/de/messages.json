@@ -3,7 +3,7 @@
     "message": "Wählt wie in VS Code Elemente im Browser aus und erzeugt HTML- + CSS-Kontext als Prompt für ein LLM. Toolbar-Klick oder Alt+Shift+E."
   },
   "actionTitle": {
-    "message": "DOM Picker für LLM – Klick startet/beendet den Picker"
+    "message": "Pickfox – Klick startet/beendet den Element-Picker"
   },
   "commandDescription": {
     "message": "Element-Picker starten/beenden"

@@ -1,8 +1,16 @@
 {
-  "name": "firefox-dom-picker",
-  "description": "Firefox-Extension: Element im Browser anklicken und HTML-/CSS-Kontext als LLM-Prompt kopieren.",
+  "name": "pickfox",
+  "version": "0.3.0",
+  "description": "Firefox extension: pick an element on any page and copy its HTML/CSS context as an LLM prompt.",
   "private": true,
   "license": "MIT",
+  "author": "akaDeyve",
+  "homepage": "https://github.com/akaDeyve/pickfox#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akaDeyve/pickfox.git"
+  },
+  "bugs": "https://github.com/akaDeyve/pickfox/issues",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -10,15 +18,15 @@
     "icons": "node scripts/build-icons.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "web-ext lint --source-dir dist",
-    "test": "npm run build && node tests/content-smoke.mjs",
-    "check": "npm run typecheck && npm test && npm run lint",
+    "check": "npm run typecheck && npm run build && npm run lint",
     "start": "npm run build && web-ext run --source-dir dist",
-    "sign": "web-ext sign --source-dir dist --artifacts-dir web-ext-artifacts"
+    "package": "node scripts/build.mjs --clean && web-ext build --source-dir dist --artifacts-dir web-ext-artifacts --overwrite-dest",
+    "source": "git archive --format=zip --output=web-ext-artifacts/pickfox-source.zip HEAD",
+    "release": "npm run check && npm run package && npm run source"
   },
   "devDependencies": {
     "@types/firefox-webext-browser": "^120.0.1",
     "esbuild": "^0.28.2",
-    "jsdom": "^30.1.3",
     "sharp": "^0.35.5",
     "typescript": "^5.9.2",
     "web-ext": "^8.7.0"

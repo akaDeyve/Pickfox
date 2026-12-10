@@ -1,10 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "DOM Picker für LLM",
-  "version": "0.2.0",
+  "name": "Pickfox",
+  "version": "0.3.0",
   "default_locale": "en",
   "description": "__MSG_extDescription__",
-  "author": "Dave Dev",
+  "author": "akaDeyve",
+  "homepage_url": "https://github.com/akaDeyve/pickfox",
   "icons": {
     "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",
@@ -14,8 +15,11 @@
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "dom-picker-llm@dave.dev",
-      "strict_min_version": "121.0"
+      "id": "pickfox@akadeyve.github.io",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
   },
   "background": {
@@ -35,22 +39,9 @@
   },
   "permissions": [
     "activeTab",
+    "scripting",
     "clipboardWrite",
     "storage"
-  ],
-  "host_permissions": [
-    "<all_urls>"
-  ],
-  "content_scripts": [
-    {
-      "matches": [
-        "<all_urls>"
-      ],
-      "js": [
-        "content.js"
-      ],
-      "run_at": "document_idle"
-    }
   ],
   "commands": {
     "pick-element": {

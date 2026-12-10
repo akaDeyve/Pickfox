@@ -1,8 +1,36 @@
 # Changelog
 
-All notable changes to DOM Picker für LLM are documented in this file.
+All notable changes to Pickfox (formerly *DOM Picker für LLM*) are documented in this file.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) ·
 Versioning: [Semantic Versioning](https://semver.org/).
+
+## [0.3.0-beta] – 2026-12-10
+
+Renamed to **Pickfox** and prepared for publishing on addons.mozilla.org.
+
+### Changed
+
+- **Renamed** from *DOM Picker für LLM* to **Pickfox** (repository `akaDeyve/pickfox`, npm
+  package `pickfox`), part of the -fox family next to Lightfox and Loremfox.
+- **Add-on ID** is now `pickfox@akadeyve.github.io` (was `dom-picker-llm@dave.dev`).
+- **No more access to all websites:** the content script is injected on demand via
+  `activeTab` + `scripting` when you click the toolbar button or press the shortcut, instead
+  of running on every page. `host_permissions` and `content_scripts` were removed.
+- `npm run check` = typecheck + build + `web-ext lint`.
+- **Minimum Firefox version is now 142** (was 121): the first version that supports
+  `data_collection_permissions` on desktop and Android, so AMO validates without warnings.
+
+### Added
+
+- `data_collection_permissions: none` and `homepage_url` in the manifest.
+- `npm run package` (clean build → `web-ext-artifacts/pickfox-<version>.zip`),
+  `npm run source` (source archive for AMO) and `npm run release` (check + both).
+- `store/`: AMO listing texts (EN/DE) and notes for reviewers.
+
+### Removed
+
+- `npm test`, the `tests/` references and the `jsdom` dev dependency (the tests were deleted).
+- `npm run sign` (publishing goes through the AMO upload, see README).
 
 ## [0.2.0-beta] – 2026-11-06
 

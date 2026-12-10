@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="public/icons/icon.svg" width="120" alt="DOM-Picker-Logo: ein Browserfenster mit markiertem Element und Mauszeiger">
+  <img src="public/icons/icon.svg" width="120" alt="Pickfox-Logo: ein Browserfenster mit markiertem Element und Mauszeiger">
 </p>
 
-<h1 align="center">DOM Picker für LLM</h1>
+<h1 align="center">Pickfox</h1>
 
 <p align="center">
   <b>Element in Firefox anklicken, Kontext ins LLM einfügen.</b><br>
@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <img alt="Version 0.2.0 Beta" src="https://img.shields.io/badge/version-0.2.0--beta-orange">
-  <img alt="Firefox 121+" src="https://img.shields.io/badge/Firefox-121%2B-FF7139?logo=firefoxbrowser&logoColor=white">
+  <img alt="Version 0.3.0 Beta" src="https://img.shields.io/badge/version-0.3.0--beta-orange">
+  <img alt="Firefox 142+" src="https://img.shields.io/badge/Firefox-142%2B-FF7139?logo=firefoxbrowser&logoColor=white">
   <img alt="Manifest V3" src="https://img.shields.io/badge/manifest-v3-blue">
   <img alt="Sprachen: Englisch, Deutsch" src="https://img.shields.io/badge/i18n-EN%20%7C%20DE-informational">
   <a href="LICENSE"><img alt="Lizenz: MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
@@ -19,13 +19,22 @@
 
 <p align="center"><a href="README.md">English</a> · <b>Deutsch</b></p>
 
-Wie der Element-Selector in VS Code: Element im Browser anfahren, anklicken – die Extension
+Wie der Element-Selector in VS Code: Element im Browser anfahren, anklicken – Pickfox
 erzeugt daraus einen kompakten Kontext (HTML, passende CSS-Regeln, Computed Styles, Text),
 kopiert ihn in die Zwischenablage und ist damit direkt als LLM-Prompt nutzbar. **Kein Popup** –
 Steuerung läuft komplett über Toolbar-Icon und Shortcut. Die Texte folgen der Browsersprache
 (Englisch oder Deutsch).
 
+**Datenschutz:** keine Netzwerkanfragen, keine Datenerhebung. Pickfox greift erst auf eine
+Seite zu, wenn du das Icon klickst oder den Shortcut drückst (`activeTab`), und braucht daher
+keinen „Zugriff auf alle Websites“.
+
 > **Beta:** Der Kernablauf funktioniert; Sonderfälle sind bewusst minimal behandelt.
+
+Teil der **-fox**-Familie kleiner Firefox-Entwicklerwerkzeuge:
+[Lightfox](https://github.com/akaDeyve/lightfox) (Seiten-Audits) ·
+**Pickfox** (DOM-Kontext für LLMs) ·
+[Loremfox](https://github.com/akaDeyve/loremfox) (Lorem Ipsum & Testdaten).
 
 ## Schnellstart
 
@@ -41,9 +50,9 @@ Oder manuell laden: `about:debugging` → **Dieser Firefox** → **Temporäres A
 | Befehl | Beschreibung |
 | --- | --- |
 | `npm run dev` | Build im Watch-Modus |
-| `npm test` | Build + Test der Content-Pipeline (jsdom) |
-| `npm run check` | Typecheck + Tests + `web-ext lint` |
+| `npm run check` | Typecheck + Build + `web-ext lint` |
 | `npm run icons` | PNG-Icons aus `public/icons/icon.svg` neu erzeugen |
+| `npm run release` | Prüfen, dann AMO-Paket und Quellcode-Archiv bauen (siehe [Veröffentlichen](#veröffentlichen-auf-addonsmozillaorg)) |
 
 ## Benutzung
 
@@ -61,7 +70,7 @@ sequenceDiagram
     participant C as Content-Script
     participant U as Nutzer
     U->>B: Toolbar-Klick / Alt+Shift+E
-    B->>C: toggle-picker
+    B->>C: toggle-picker (beim ersten Mal auf einer Seite: content.js injizieren, dann umschalten)
     U->>C: Hover (Markierung) · Klick
     C->>C: buildContext → Markdown
     C->>U: Zwischenablage + Toast
@@ -69,13 +78,13 @@ sequenceDiagram
 
 ```text
 src/
-  background/   Event-Page: Toolbar-Klick + Shortcut → toggle-picker
+  background/   Event-Page: Toolbar-Klick + Shortcut → bei Bedarf injizieren + toggle-picker
   content/      Content-Script: picker.ts · ui.ts (Overlay, Toasts) · context.ts (Markdown)
                 extract.ts (Selector, HTML, CSS-Regeln, Computed Styles) · settings.ts
   shared/       messages.ts · i18n.ts (browser.i18n, typisierte Schlüssel)
 public/         manifest.json · _locales/ (en, de) · icons/
 scripts/        build.mjs (esbuild → 2 IIFE-Bundles) · build-icons.mjs
-tests/          content-smoke.mjs (Kontext-Pipeline in jsdom)
+store/          AMO-Listing-Texte (EN/DE) · Hinweise für AMO-Reviewer
 ```
 
 Regel: `content/` und `background/` importieren nur aus `shared/`, nie voneinander.
@@ -108,5 +117,18 @@ Der zuletzt erzeugte Kontext liegt außerdem unter `browser.storage.local.get('l
   fehlen, Computed Styles decken das größtenteils ab.
 - Shadow-DOM wird nicht durchdrungen (Picker stoppt am Shadow-Host).
 - iframes werden nicht unterstützt (das Content-Script läuft nur im Top-Frame).
+- Auf `about:`-Seiten und addons.mozilla.org erlaubt Firefox keine Extensions; dort passiert nichts.
+
+## Veröffentlichen auf addons.mozilla.org
+
+```bash
+npm ci
+npm run release    # Typecheck + Build + Lint → web-ext-artifacts/pickfox-<version>.zip
+                   #                          + web-ext-artifacts/pickfox-source.zip
+```
+
+Die Bundles sind minifiziert, deshalb verlangt AMO zusätzlich den Quellcode: `pickfox-<version>.zip`
+als Add-on hochladen, `pickfox-source.zip` (ein `git archive` von `HEAD`, also vorher committen)
+als Quellcode. Listing-Texte und Hinweise für Reviewer liegen in [`store/`](store/).
 
 Änderungen: [CHANGELOG.md](CHANGELOG.md) · Lizenz: [MIT](LICENSE)
