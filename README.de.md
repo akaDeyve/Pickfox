@@ -25,8 +25,6 @@ passende CSS-Regeln, Computed Styles und sichtbaren Text als Markdown in die Zwi
 
 **Datenschutz:** keine Netzwerkanfragen, keine Datenerhebung.
 
-Bauen und starten: `npm install`, danach öffnet `npm start` Firefox mit der Extension.
-
 Lizenz: [MIT](LICENSE)
 
 ## Screenshots
@@ -35,6 +33,43 @@ Lizenz: [MIT](LICENSE)
   <img src="docs/screenshot.png" width="640" alt="Pickfox hebt eine Produktkarte auf einer Demoseite hervor">
   <br><sub>Picker auf einer Demoseite (englische Ansicht)</sub>
 </p>
+
+## Schnellstart
+
+```bash
+npm install
+npm start          # bauen + Firefox mit der Extension starten
+```
+
+Oder nach `npm run build` manuell laden: `about:debugging` → **Dieser Firefox** → **Temporäres Add-on laden** →
+`dist/manifest.json`. Nach jedem Build dort auf **Neu laden** klicken.
+
+| Befehl | Beschreibung |
+| --- | --- |
+| `npm run dev` | Build im Watch-Modus |
+| `npm run check` | Typecheck + Build + `web-ext lint` |
+| `npm run icons` | PNG-Icons aus `public/icons/icon.svg` neu erzeugen |
+| `npm run release` | Prüfen, dann AMO-Paket und Quellcode-Archiv bauen |
+
+## Benutzung
+
+1. Klick auf das Toolbar-Icon oder drück <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> (<kbd>Esc</kbd> beendet den Picker).
+2. Klick ein Element an und füg den Kontext in deinen LLM-Chat ein.
+
+## Optionen
+
+Standardmäßig ist alles aktiviert. Anpassen lässt es sich in der Konsole des Add-ons
+(`about:debugging` → **Untersuchen** → Konsole):
+
+```js
+browser.storage.local.set({ settings: {
+  includeCssRules: true,   // autorierte CSS-Regeln aus Stylesheets
+  includeComputed: true,   // Computed-Styles-Auszug
+  includeAncestors: true,  // Ancestor-Kette
+  maxHtmlChars: 6000,      // Limit für outerHTML
+  maxTextChars: 800,       // Limit für sichtbaren Text
+}})
+```
 
 ## Codestruktur
 

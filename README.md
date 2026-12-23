@@ -25,8 +25,6 @@ matching CSS rules, computed styles and visible text to the clipboard as Markdow
 
 **Privacy:** no network requests, no data collection.
 
-Build and start: `npm install`, then `npm start` opens Firefox with the extension.
-
 License: [MIT](LICENSE)
 
 ## Screenshots
@@ -35,6 +33,43 @@ License: [MIT](LICENSE)
   <img src="docs/screenshot.png" width="640" alt="Pickfox highlighting a product card on a demo page">
   <br><sub>Picker on a demo page</sub>
 </p>
+
+## Quick start
+
+```bash
+npm install
+npm start          # build + start Firefox with the extension
+```
+
+Or load it manually after `npm run build`: `about:debugging` → **This Firefox** → **Load Temporary Add-on** →
+`dist/manifest.json`. After every build click **Reload** there.
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Build in watch mode |
+| `npm run check` | Typecheck + build + `web-ext lint` |
+| `npm run icons` | Regenerate PNG icons from `public/icons/icon.svg` |
+| `npm run release` | Check, then build the AMO package and source archive |
+
+## Usage
+
+1. Click the toolbar button or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> (<kbd>Esc</kbd> stops the picker).
+2. Click an element, then paste the context into your LLM chat.
+
+## Options
+
+Everything is enabled by default. Change it in the add-on console (`about:debugging` → **Inspect** →
+Console):
+
+```js
+browser.storage.local.set({ settings: {
+  includeCssRules: true,   // authored CSS rules from the stylesheets
+  includeComputed: true,   // computed styles excerpt
+  includeAncestors: true,  // ancestor chain
+  maxHtmlChars: 6000,      // limit for outerHTML
+  maxTextChars: 800,       // limit for visible text
+}})
+```
 
 ## Code structure
 
